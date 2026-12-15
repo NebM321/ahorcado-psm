@@ -27,6 +27,7 @@ public class AhorcadoPSM {
             } else {
                 System.out.println("Letra incorrecta");
                 juego.registrarError();
+                juego.mostrarAhorcado();
             }
         }
 
