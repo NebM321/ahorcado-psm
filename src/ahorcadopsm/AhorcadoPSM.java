@@ -12,17 +12,24 @@ public class AhorcadoPSM {
 
         System.out.println("JUEGO DEL AHORCADO");
 
-        juego.mostrarPalabra();
+        while (!juego.haPerdido()) {
 
-        System.out.print("Introduce una letra: ");
-        char letra = teclado.next().toLowerCase().charAt(0);
+            juego.mostrarPalabra();
 
-        if (juego.comprobarLetra(letra)) {
-            System.out.println("Letra correcta");
-        } else {
-            System.out.println("Letra incorrecta");
+            System.out.println("Intentos restantes: "
+                    + juego.getIntentosRestantes());
+
+            System.out.print("Introduce una letra: ");
+            char letra = teclado.next().toLowerCase().charAt(0);
+
+            if (juego.comprobarLetra(letra)) {
+                System.out.println("Letra correcta");
+            } else {
+                System.out.println("Letra incorrecta");
+                juego.registrarError();
+            }
         }
 
-        juego.mostrarPalabra();
+        System.out.println("No quedan más intentos");
     }
 }

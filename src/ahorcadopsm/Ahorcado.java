@@ -53,4 +53,16 @@ public class Ahorcado {
 
     return acierto;
 }
+    
+    public void registrarError() {
+    errores++;
+}
+
+public int getIntentosRestantes() {
+    return 6 - errores;
+}
+
+public boolean haPerdido() {
+    return errores >= 6;
+}
 }
