@@ -39,4 +39,18 @@ public class Ahorcado {
 
         System.out.println();
     }
+    public boolean comprobarLetra(char letra) {
+
+    boolean acierto = false;
+
+    for (int i = 0; i < palabra.length(); i++) {
+
+        if (palabra.charAt(i) == letra) {
+            oculta[i] = letra;
+            acierto = true;
+        }
+    }
+
+    return acierto;
+}
 }
