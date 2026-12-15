@@ -65,4 +65,36 @@ public int getIntentosRestantes() {
 public boolean haPerdido() {
     return errores >= 6;
 }
+
+    
+public void mostrarAhorcado() {
+
+    System.out.println(" +---+");
+    System.out.println(" |   |");
+
+    if (errores >= 1)
+        System.out.println(" O   |");
+    else
+        System.out.println("     |");
+
+    if (errores >= 4)
+        System.out.println("/|\\  |");
+    else if (errores >= 3)
+        System.out.println("/|   |");
+    else if (errores >= 2)
+        System.out.println(" |   |");
+    else
+        System.out.println("     |");
+
+    if (errores >= 6)
+        System.out.println("/ \\  |");
+    else if (errores >= 5)
+        System.out.println("/    |");
+    else
+        System.out.println("     |");
+
+    System.out.println("     |");
+    System.out.println("======");
+}
+
 }
