@@ -43,4 +43,3 @@ public class AhorcadoPSM {
         teclado.close();
     }
 }
-x

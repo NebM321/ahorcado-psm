@@ -1,0 +1,13 @@
+PRUEBAS FUNCIONALES - VERSIÓN 1.0
+
+1. Selección aleatoria de palabras: Correcto.
+2. Representación mediante guiones: Correcto.
+3. Introducción de letras correctas: Correcto.
+4. Visualización de letras en todas sus posiciones: Correcto.
+5. Contador de intentos fallidos: Correcto.
+6. Representación progresiva del ahorcado: Correcto.
+7. Finalización por victoria: Correcto.
+8. Finalización por derrota: Correcto.
+
+Conclusión:
+El juego funciona correctamente y cumple los requisitos de la versión 1.0 contra el sistema.
