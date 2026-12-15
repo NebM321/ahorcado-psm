@@ -12,7 +12,7 @@ public class AhorcadoPSM {
 
         System.out.println("JUEGO DEL AHORCADO");
 
-        while (!juego.haPerdido()) {
+        while (!juego.haPerdido() && !juego.haGanado()) {
 
             juego.mostrarPalabra();
 
@@ -31,6 +31,16 @@ public class AhorcadoPSM {
             }
         }
 
-        System.out.println("No quedan más intentos");
+        if (juego.haGanado()) {
+            juego.mostrarPalabra();
+            System.out.println("¡Has ganado!");
+        } else {
+            System.out.println("¡Has perdido!");
+        }
+
+        System.out.println("La palabra era: " + juego.getPalabra());
+
+        teclado.close();
     }
 }
+x

@@ -96,5 +96,19 @@ public void mostrarAhorcado() {
     System.out.println("     |");
     System.out.println("======");
 }
+    public boolean haGanado() {
+
+    for (int i = 0; i < oculta.length; i++) {
+        if (oculta[i] == '_') {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+public String getPalabra() {
+    return palabra;
+}
 
 }
