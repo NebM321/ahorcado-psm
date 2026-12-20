@@ -120,8 +120,15 @@ public class AhorcadoPSM {
 
             System.out.print("Introduce una letra: ");
 
-            char letra = teclado.next()
-             .toLowerCase().charAt(0);
+            String entrada = teclado.next().toLowerCase();
+
+            // Comprobamos que se ha introducido una sola letra.
+            if (entrada.length() != 1 || !Character.isLetter(entrada.charAt(0))) {
+                System.out.println("Debes introducir una letra válida");
+                continue;
+            }
+
+            char letra = entrada.charAt(0);
 
             // Comprobamos si la letra ya se ha utilizado.
             if (juego.letraRepetida(letra)) {
