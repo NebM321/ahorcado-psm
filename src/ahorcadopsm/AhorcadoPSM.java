@@ -43,7 +43,14 @@ public class AhorcadoPSM {
     int jugadorPalabra = 1;
     int jugadorAdivina = 2;
 
-    for (int partida = 1; partida <= 5; partida++) {
+    // Marcador de los dos jugadores.
+    int victorias1 = 0;
+    int victorias2 = 0;
+
+    // Máximo cinco partidas.
+    // Termina cuando un jugador consigue tres victorias.
+    for (int partida = 1; partida <= 5
+            && victorias1 < 3 && victorias2 < 3; partida++) {
 
         System.out.println("\nPARTIDA " + partida);
 
@@ -52,21 +59,51 @@ public class AhorcadoPSM {
 
         String palabra = teclado.next().toLowerCase();
 
-        // Desplazamos la palabra fuera de la zona visible.
         ocultarPantalla();
 
         System.out.println("Turno del jugador "
                 + jugadorAdivina);
 
-        // Creamos una partida con la palabra introducida.
         Ahorcado juego = new Ahorcado(palabra);
 
-        jugarPartida(teclado, juego);
+        // Comprobamos si el jugador que adivina ha ganado.
+        boolean ganado = jugarPartida(teclado, juego);
+
+        int ganador;
+
+        if (ganado) {
+            ganador = jugadorAdivina;
+        } else {
+            ganador = jugadorPalabra;
+        }
+
+        // Actualizamos el marcador.
+        if (ganador == 1) {
+            victorias1++;
+        } else {
+            victorias2++;
+        }
+
+        System.out.println("\nGanador de la partida: "
+                + "Jugador " + ganador);
+
+        System.out.println("MARCADOR");
+        System.out.println("Jugador 1: " + victorias1);
+        System.out.println("Jugador 2: " + victorias2);
 
         // Intercambiamos los roles.
         int auxiliar = jugadorPalabra;
         jugadorPalabra = jugadorAdivina;
         jugadorAdivina = auxiliar;
+    }
+
+    // Mostramos el ganador de la competición.
+    System.out.println("\nFIN DE LA COMPETICIÓN");
+
+    if (victorias1 > victorias2) {
+        System.out.println("¡El jugador 1 es el ganador!");
+    } else {
+        System.out.println("¡El jugador 2 es el ganador!");
     }
 }
 
