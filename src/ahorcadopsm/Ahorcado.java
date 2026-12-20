@@ -18,6 +18,19 @@ public class Ahorcado {
         seleccionarPalabra();
         inicializarPalabra();
     }
+    
+    // Constructor para el modo de dos jugadores.
+public Ahorcado(String palabra) {
+
+    // Inicializamos el contador de errores.
+    errores = 0;
+
+    // Guardamos la palabra introducida por el jugador.
+    this.palabra = palabra.toLowerCase();
+
+    // Ocultamos las letras mediante guiones.
+    inicializarPalabra();
+}
 
     public void seleccionarPalabra() {
         Random random = new Random();
