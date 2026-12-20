@@ -1,4 +1,6 @@
 package ahorcadopsm;
+import javax.swing.JOptionPane;
+import javax.swing.JPasswordField;
 
 import java.util.Scanner;
 
@@ -57,9 +59,24 @@ public class AhorcadoPSM {
         System.out.println("Jugador " + jugadorPalabra
                 + ", introduce la palabra secreta:");
 
-        String palabra = teclado.next().toLowerCase();
+        JPasswordField campo = new JPasswordField();
 
-        ocultarPantalla();
+        int opcion = JOptionPane.showConfirmDialog(
+                null, campo,
+                "Jugador " + jugadorPalabra + ": introduce la palabra secreta",
+                JOptionPane.OK_CANCEL_OPTION);
+
+        if (opcion != JOptionPane.OK_OPTION) {
+            return;
+        }
+
+        String palabra = new String(campo.getPassword()).toLowerCase();
+
+        if (!palabra.matches("\\p{L}+")) {
+            System.out.println("Palabra no válida");
+            partida--;
+            continue;
+        }
 
         System.out.println("Turno del jugador "
                 + jugadorAdivina);
