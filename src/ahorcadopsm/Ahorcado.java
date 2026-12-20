@@ -1,6 +1,7 @@
 
 package ahorcadopsm;
-
+import java.util.HashSet;
+import java.util.Set;
 import java.util.Random;
 
 public class Ahorcado {
@@ -12,6 +13,8 @@ public class Ahorcado {
     private String palabra;
     private char[] oculta;
     private int errores;
+    // Guarda las letras que ya ha introducido el jugador.
+    private Set<Character> letrasUsadas = new HashSet<>();
 
     public Ahorcado() {
         errores = 0;
@@ -122,6 +125,18 @@ public void mostrarAhorcado() {
 
 public String getPalabra() {
     return palabra;
+}
+
+// Comprueba si una letra ya se ha utilizado.
+public boolean letraRepetida(char letra) {
+
+    if (letrasUsadas.contains(letra)) {
+        return true;
+    }
+
+    letrasUsadas.add(letra);
+
+    return false;
 }
 
 }
